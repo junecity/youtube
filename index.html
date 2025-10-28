@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Browse every video from June City Studio in one place. Discover shorts, tutorials, and behind-the-scenes stories."
+  />
+  <title>June City Studio · Video Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="brand">
+        <img src="assets/img/logo.svg" alt="June City Studio logo" class="brand__logo" />
+        <div>
+          <h1 class="brand__title">June City Studio</h1>
+          <p class="brand__tagline">Design, motion, and storytelling — all in one reel.</p>
+        </div>
+      </div>
+      <a
+        class="cta-button"
+        href="https://www.youtube.com/@junecity.studio"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Subscribe on YouTube
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__content">
+        <div>
+          <p class="eyebrow">Watch the latest</p>
+          <h2>All of our shorts and videos in one place</h2>
+          <p>
+            Dive into the full June City Studio library. Filter by theme, search for a specific title,
+            and jump straight into the stories that inspire you.
+          </p>
+          <div class="hero__actions">
+            <a
+              class="cta-button"
+              href="https://www.youtube.com/@junecity.studio/shorts"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View on YouTube Shorts
+            </a>
+            <button class="cta-button cta-button--ghost" id="play-highlight">
+              Play featured reel
+            </button>
+          </div>
+        </div>
+        <div class="hero__video">
+          <iframe
+            id="highlight-frame"
+            src="about:blank"
+            title="June City Studio highlight reel"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters container" aria-label="Video filters">
+      <div class="search">
+        <label class="sr-only" for="search-input">Search videos</label>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search videos by title or description..."
+          autocomplete="off"
+        />
+        <span class="search__icon" aria-hidden="true">🔍</span>
+      </div>
+
+      <div class="filter-controls" role="group" aria-label="Filter by tag"></div>
+
+      <div class="sort-controls">
+        <label for="sort-select">Sort</label>
+        <select id="sort-select">
+          <option value="newest" selected>Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="popular">Most popular</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="video-grid container" aria-live="polite">
+      <div id="video-grid" class="video-grid__items"></div>
+      <template id="video-card-template">
+        <article class="video-card">
+          <a class="video-card__thumb" href="#" target="_blank" rel="noopener noreferrer">
+            <img src="" alt="" loading="lazy" />
+            <span class="video-card__duration"></span>
+          </a>
+          <div class="video-card__body">
+            <h3 class="video-card__title"></h3>
+            <p class="video-card__description"></p>
+            <div class="video-card__meta">
+              <span class="video-card__tag"></span>
+              <time class="video-card__date"></time>
+              <span class="video-card__views"></span>
+            </div>
+          </div>
+        </article>
+      </template>
+      <p id="empty-state" class="empty-state" hidden>
+        No videos found. Try a different search term or tag.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__content">
+      <div>
+        <p class="footer__title">Stay in the loop</p>
+        <p>Get notified when new shorts drop and explore more at June City Studio.</p>
+      </div>
+      <div class="footer__actions">
+        <a
+          class="cta-button"
+          href="https://www.youtube.com/@junecity.studio?sub_confirmation=1"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Subscribe
+        </a>
+        <a class="footer__link" href="mailto:hello@junecity.studio">Contact the studio</a>
+      </div>
+    </div>
+    <p class="footer__copyright">© <span id="copyright-year"></span> June City Studio.</p>
+  </footer>
+
+  <script src="assets/js/app.js" type="module"></script>
+</body>
+</html>
